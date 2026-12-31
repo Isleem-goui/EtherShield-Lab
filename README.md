@@ -137,6 +137,7 @@ anvil
 - [Identité de l’appelant et contrôle des droits](docs/tx-origin.md)
 - [Déni de service et remboursement différé](docs/remboursements.md)
 - [Audit M4, résultats Slither et validation Forge](docs/audit-tx-origin-remboursements.md)
+- [Audit Signature Replay et analyse Slither](docs/audit-signature-replay.md)
 
 ## 8. Méthodologie de travail
 
