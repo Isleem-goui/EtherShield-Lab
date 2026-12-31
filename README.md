@@ -155,7 +155,13 @@ pour vérifier certaines propriétés des contrats.
 
 ## 9. Rapport d'audit
 
-Le rapport d'audit regroupera les résultats obtenus pour chaque
+### M6 · Identité et remboursements
+
+[Rapport du volet Islem](docs/rapport-islem.md) · [Déroulé de la soutenance](docs/soutenance-islem.md)
+
+Après `forge build`, lancer `python script/demo_islem.py` depuis la racine. Le script démarre et arrête sa propre instance Anvil locale. Les simulations d’appel indirect et de panne s’exécutent dans Forge.
+
+Le rapport collectif regroupera les résultats obtenus pour chaque
 vulnérabilité.
 
 - Description de la vulnérabilité
