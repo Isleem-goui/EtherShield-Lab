@@ -1,0 +1,17 @@
+Slither 0.11.6 | solc 0.8.28 | 316e61d
+Optimisation activée, 200 runs | configuration slither.config.json
+Extraits des sorties Slither et classifications JSON. Chemins locaux du compilateur omis.
+
+=== src/VulnerableRemboursement.sol ===
+src/VulnerableRemboursement.sol analyzed (3 contracts with 101 detectors), 0 result(s) found
+
+=== src/SecureRemboursement.sol ===
+src/SecureRemboursement.sol analyzed (3 contracts with 101 detectors), 0 result(s) found
+
+=== src/Atelier.sol ===
+Detector: unimplemented-functions
+Atelier (src/Atelier.sol#17-39) does not implement functions:
+	- Atelier._rembourser(address) (src/Atelier.sol#38)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unimplemented-functions
+src/Atelier.sol analyzed (2 contracts with 101 detectors), 1 result(s) found
+[unimplemented-functions] impact=Informational confidence=High
