@@ -132,6 +132,12 @@ anvil
 - [Démonstration sur Anvil](docs/demo-reentrancy-access-control.md)
 - [Audit et résultats Slither](docs/audit-reentrancy-access-control.md)
 
+### Identité de l’appelant et disponibilité des réservations
+
+- [Identité de l’appelant et contrôle des droits](docs/tx-origin.md)
+- [Déni de service et remboursement différé](docs/remboursements.md)
+- [Audit M4, résultats Slither et validation Forge](docs/audit-tx-origin-remboursements.md)
+
 ## 8. Méthodologie de travail
 
 Pour chaque vulnérabilité, nous suivrons les étapes suivantes.

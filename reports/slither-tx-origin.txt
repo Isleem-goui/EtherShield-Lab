@@ -1,0 +1,13 @@
+Slither 0.11.6 | solc 0.8.28 | 316e61d
+Optimisation activée, 200 runs | configuration slither.config.json
+Extraits des sorties Slither et classifications JSON. Chemins locaux du compilateur omis.
+
+=== src/VulnerableTxOrigin.sol ===
+Detector: tx-origin
+VulnerableTxOrigin.changerSeance(uint256) (src/VulnerableTxOrigin.sol#11-15) uses tx.origin for authorization: tx.origin != responsable (src/VulnerableTxOrigin.sol#13)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-usage-of-txorigin
+src/VulnerableTxOrigin.sol analyzed (1 contracts with 101 detectors), 1 result(s) found
+[tx-origin] impact=Medium confidence=Medium
+
+=== src/SecureTxOrigin.sol ===
+src/SecureTxOrigin.sol analyzed (1 contracts with 101 detectors), 0 result(s) found
