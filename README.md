@@ -125,6 +125,11 @@ forge test -vv
 anvil
 ```
 
+### Reentrancy et Access Control
+
+- [Démonstration sur Anvil](docs/demo-reentrancy-access-control.md)
+- [Audit et résultats Slither](docs/audit-reentrancy-access-control.md)
+
 ## 8. Méthodologie de travail
 
 Pour chaque vulnérabilité, nous suivrons les étapes suivantes.

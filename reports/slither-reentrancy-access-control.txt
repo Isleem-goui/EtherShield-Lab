@@ -1,0 +1,40 @@
+INFO:Detectors:
+Detector: reentrancy-eth
+Reentrancy in VulnerableVault.withdraw() (src/VulnerableVault.sol#15-24):
+	External calls:
+	- (success,None) = address(msg.sender).call{value: amount}() (src/VulnerableVault.sol#19)
+	State variables written after the call(s):
+	- balances[msg.sender] = 0 (src/VulnerableVault.sol#22)
+	VulnerableVault.balances (src/VulnerableVault.sol#5) can be used in cross function reentrancies:
+	- VulnerableVault.balances (src/VulnerableVault.sol#5)
+	- VulnerableVault.deposit() (src/VulnerableVault.sol#10-13)
+	- VulnerableVault.withdraw() (src/VulnerableVault.sol#15-24)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-1
+INFO:Detectors:
+Detector: missing-zero-check
+VulnerableAccessControl.setTreasury(address).newTreasury (src/VulnerableAccessControl.sol#16) lacks a zero-check on :
+		- treasury = newTreasury (src/VulnerableAccessControl.sol#18)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+INFO:Detectors:
+Detector: reentrancy-events
+Reentrancy in VulnerableVault.withdraw() (src/VulnerableVault.sol#15-24):
+	External calls:
+	- (success,None) = address(msg.sender).call{value: amount}() (src/VulnerableVault.sol#19)
+	Event emitted after the call(s):
+	- Withdrawn(msg.sender,amount) (src/VulnerableVault.sol#23)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in ReentrancyAttacker.collect() (src/ReentrancyAttacker.sol#26-31):
+	- (success,None) = address(owner).call{value: address(this).balance}() (src/ReentrancyAttacker.sol#29)
+Low level call in SecureVault.withdraw() (src/SecureVault.sol#17-26):
+	- (success,None) = address(msg.sender).call{value: amount}() (src/SecureVault.sol#24)
+Low level call in VulnerableVault.withdraw() (src/VulnerableVault.sol#15-24):
+	- (success,None) = address(msg.sender).call{value: amount}() (src/VulnerableVault.sol#19)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Detectors:
+Detector: missing-inheritance
+SecureVault (src/SecureVault.sol#6-27) should inherit from IVault (src/ReentrancyAttacker.sol#4-7)
+VulnerableVault (src/VulnerableVault.sol#4-25) should inherit from IVault (src/ReentrancyAttacker.sol#4-7)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-inheritance
+INFO:Slither:. analyzed (13 contracts with 101 detectors), 8 result(s) found
