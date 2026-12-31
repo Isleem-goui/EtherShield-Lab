@@ -6,6 +6,8 @@ Projet réalisé dans le cadre du module Blockchain et Cybersécurité.
 
 Année universitaire 2026-2027
 
+[M1 · Fondamentaux Ethereum](docs/01-fondamentaux-ethereum.md) — Tests Forge et démonstration des quatre contrats sur Anvil.
+
 ## 1. Présentation du projet
 
 EtherShield est un projet qui consiste à étudier les principales

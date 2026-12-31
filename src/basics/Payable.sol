@@ -28,10 +28,9 @@ contract Payable {
         if (montant > soldes[msg.sender]) revert SoldeInsuffisant();
 
         soldes[msg.sender] -= montant;
+        emit Retrait(msg.sender, montant);
 
         (bool succes,) = payable(msg.sender).call{value: montant}("");
         if (!succes) revert TransfertEchoue();
-
-        emit Retrait(msg.sender, montant);
     }
 }
