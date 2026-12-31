@@ -30,7 +30,7 @@ Les expérimentations seront réalisées sur une blockchain locale
 |---|---|
 | Goui Islem | tx.origin, Denial of Service et déploiement local |
 | Dekhil Iheb | Reentrancy, Access Control et tests d'invariants |
-| Salem Hafedh | Front-running, MEV et validation de l'environnement |
+| Salem Hafedh | Front-running / MEV, reproduction et démonstration |
 | Setti Mahdi | Signature Replay et analyse statique avec Slither |
 
 La rédaction du rapport d'audit et la préparation de la soutenance
@@ -138,6 +138,16 @@ anvil
 - [Déni de service et remboursement différé](docs/remboursements.md)
 - [Audit M4, résultats Slither et validation Forge](docs/audit-tx-origin-remboursements.md)
 - [Audit Signature Replay et analyse Slither](docs/audit-signature-replay.md)
+
+### Hafedh Salem · Front-running / MEV
+
+Depuis la racine, lancer `python script/demo_hafedh.py` pour exécuter les tests Forge
+et la démonstration sur une instance locale temporaire d’Anvil.
+
+À offres égales, le premier participant à soumettre son offre gagne.
+Inverser les transactions change donc le gagnant. Avec Commit-Reveal, les
+montants restent cachés pendant les engagements. En cas d’égalité, le premier
+engagement gagne, quel que soit l’ordre des révélations.
 
 ## 8. Méthodologie de travail
 
