@@ -1,0 +1,77 @@
+'forge clean' running (wd: D:\ssir\blockchain\signature\EtherShield-Lab)
+'forge config --json' running
+'forge build --build-info --deny never --skip ./test/** ./script/** --force' running (wd: D:\ssir\blockchain\signature\EtherShield-Lab)
+INFO:Detectors:
+Detector: arbitrary-send-eth
+SecureSignatureReplay.withdrawWithSignature(address,uint256,uint256,uint8,bytes32,bytes32) (src/SecureSignatureReplay.sol#29-55) sends eth to arbitrary user
+	Dangerous calls:
+	- (success,None) = recipient.call{value: amount}() (src/SecureSignatureReplay.sol#53)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#functions-that-send-ether-to-arbitrary-destinations
+INFO:Detectors:
+Detector: reentrancy-eth
+Reentrancy in VulnerableVault.withdraw() (src/VulnerableVault.sol#12-23):
+	External calls:
+	- (success,None) = address(msg.sender).call{value: amount}() (src/VulnerableVault.sol#17-19)
+	State variables written after the call(s):
+	- balances[msg.sender] = 0 (src/VulnerableVault.sol#20-22)
+	VulnerableVault.balances (src/VulnerableVault.sol#5) can be used in cross function reentrancies:
+	- VulnerableVault.balances (src/VulnerableVault.sol#5)
+	- VulnerableVault.deposit() (src/VulnerableVault.sol#8-12)
+	- VulnerableVault.withdraw() (src/VulnerableVault.sol#12-23)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-1
+INFO:Detectors:
+Detector: tx-origin
+VulnerableTxOrigin.changerSeance(uint256) (src/VulnerableTxOrigin.sol#9-14) uses tx.origin for authorization: tx.origin != responsable (src/VulnerableTxOrigin.sol#13)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-usage-of-txorigin
+INFO:Detectors:
+Detector: unused-return
+Signatures.verifier(address,string,bytes) (src/basics/Signatures.sol#11-19) ignores return value by (auteur,erreur,None) = ECDSA.tryRecover(empreinte(texte),signature) (src/basics/Signatures.sol#16-18)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unused-return
+INFO:Detectors:
+Detector: missing-zero-check
+VulnerableAccessControl.setTreasury(address).newTreasury (src/VulnerableAccessControl.sol#16) lacks a zero-check on :
+		- treasury = newTreasury (src/VulnerableAccessControl.sol#17-18)
+VulnerableSignatureReplay.constructor(address)._signer (src/VulnerableSignatureReplay.sol#12) lacks a zero-check on :
+		- signer = _signer (src/VulnerableSignatureReplay.sol#13)
+VulnerableSignatureReplay.withdrawWithSignature(address,uint256,uint8,bytes32,bytes32).recipient (src/VulnerableSignatureReplay.sol#18) lacks a zero-check on :
+		- (success,None) = recipient.call{value: amount}() (src/VulnerableSignatureReplay.sol#29)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+INFO:Detectors:
+Detector: reentrancy-events
+Reentrancy in VulnerableVault.withdraw() (src/VulnerableVault.sol#12-23):
+	External calls:
+	- (success,None) = address(msg.sender).call{value: amount}() (src/VulnerableVault.sol#17-19)
+	Event emitted after the call(s):
+	- Withdrawn(msg.sender,amount) (src/VulnerableVault.sol#22-23)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+INFO:Detectors:
+Detector: timestamp
+SecureSignatureReplay.withdrawWithSignature(address,uint256,uint256,uint8,bytes32,bytes32) (src/SecureSignatureReplay.sol#29-55) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(block.timestamp <= deadline,Signature expired) (src/SecureSignatureReplay.sol#38)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in ReentrancyAttacker.collect() (src/ReentrancyAttacker.sol#23-30):
+	- (success,None) = address(owner).call{value: address(this).balance}() (src/ReentrancyAttacker.sol#27-29)
+Low level call in SecureSignatureReplay.withdrawWithSignature(address,uint256,uint256,uint8,bytes32,bytes32) (src/SecureSignatureReplay.sol#29-55):
+	- (success,None) = recipient.call{value: amount}() (src/SecureSignatureReplay.sol#53)
+Low level call in SecureVault.withdraw() (src/SecureVault.sol#14-25):
+	- (success,None) = address(msg.sender).call{value: amount}() (src/SecureVault.sol#22-24)
+Low level call in VulnerableSignatureReplay.withdrawWithSignature(address,uint256,uint8,bytes32,bytes32) (src/VulnerableSignatureReplay.sol#18-31):
+	- (success,None) = recipient.call{value: amount}() (src/VulnerableSignatureReplay.sol#29)
+Low level call in VulnerableVault.withdraw() (src/VulnerableVault.sol#12-23):
+	- (success,None) = address(msg.sender).call{value: amount}() (src/VulnerableVault.sol#17-19)
+Low level call in Payable.retirer(uint256) (src/basics/Payable.sol#23-34):
+	- (succes,None) = address(msg.sender).call{value: montant}() (src/basics/Payable.sol#31-33)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Detectors:
+Detector: missing-inheritance
+SecureVault (src/SecureVault.sol#4-25) should inherit from IVault (src/ReentrancyAttacker.sol#2-6)
+VulnerableVault (src/VulnerableVault.sol#2-23) should inherit from IVault (src/ReentrancyAttacker.sol#2-6)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-inheritance
+INFO:Detectors:
+Detector: unindexed-event-address
+Event Identite.AppelEnregistre(address,address) (src/basics/Identite.sol#6-8) has address parameters but no indexed parameters
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unindexed-event-address-parameters
+INFO:Slither:. analyzed (33 contracts with 101 detectors), 18 result(s) found
